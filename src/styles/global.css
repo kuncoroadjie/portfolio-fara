@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --color-brand-50: #eff8ff;
+  --color-brand-100: #dff0ff;
+  --color-brand-200: #b8e1ff;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-slate-850: #162032;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+/* Subtle dot/glow background accents matching the design */
+.hero-glow {
+  background: radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.06) 35%, transparent 65%),
+              radial-gradient(circle at 12% 70%, rgba(186, 230, 253, 0.25) 0%, transparent 50%);
+}

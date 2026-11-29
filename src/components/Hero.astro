@@ -1,0 +1,59 @@
+---
+import { ArrowRight, Mail, Sparkles, PenTool, Share2, Award } from 'lucide-astro';
+
+const highlights = [
+  { icon: Sparkles, label: 'SEO Specialist' },
+  { icon: PenTool, label: 'Content Writer' },
+  { icon: Share2, label: 'Social Media' },
+  { icon: Award, label: 'Creative Strategist' },
+];
+---
+
+<section id="beranda" class="hero-glow relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-semibold mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      Open to Work &amp; Collaboration
+    </div>
+
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+      Faradila Virginia Agatha
+    </h1>
+
+    <p class="mt-4 text-base sm:text-lg font-semibold text-sky-600">
+      Digital Marketing • Content Writer • Creative Strategist
+    </p>
+
+    <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
+      Berpengalaman dalam konten kreatif dan digital marketing, meliputi SEO, pengelolaan media sosial, serta strategi promosi untuk meningkatkan brand awareness, visibilitas, dan penjualan.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        href="#portofolio"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all"
+      >
+        Lihat Portofolio
+        <ArrowRight class="w-4 h-4" />
+      </a>
+      <a
+        href="#kontak"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 shadow-xs transition-all"
+      >
+        <Mail class="w-4 h-4 text-sky-500" />
+        Hubungi Saya
+      </a>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-slate-500">
+      {
+        highlights.map((item) => (
+          <div class="flex items-center gap-1.5">
+            <item.icon class="w-3.5 h-3.5 text-sky-500" />
+            <span>{item.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,124 @@
+---
+import { GraduationCap, Wrench, Award, Briefcase } from 'lucide-astro';
+
+const tools = [
+  { name: 'Google Analytics', role: 'Traffic & Metrics', abbr: 'GA' },
+  { name: 'Canva', role: 'Visual Design', abbr: 'Cv' },
+  { name: 'Meta Business', role: 'Ads & Insights', abbr: 'MB' },
+  { name: 'WordPress', role: 'CMS & SEO', abbr: 'WP' },
+  { name: 'Google Trends', role: 'Keyword Research', abbr: 'GT' },
+  { name: 'CapCut', role: 'Short Video', abbr: 'CC' },
+];
+
+const competencies = [
+  { name: 'SEO Article & Copywriting', level: 'Mahir' },
+  { name: 'Social Media Content & Ads', level: 'Mahir' },
+  { name: 'Content Strategy & Calendar', level: 'Tinggi' },
+  { name: 'Event & Brand Activation', level: 'Mahir' },
+];
+
+const niches = [
+  'Beauty & Personal Care',
+  'F&B & Culinary',
+  'Technology & Digital Media',
+  'Lifestyle & Education',
+];
+---
+
+<section id="pendidikan" class="py-16 sm:py-20 bg-slate-50/70 border-y border-slate-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-8">
+      Education &amp; Skill
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+      <!-- Pendidikan Formal -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold tracking-wide uppercase mb-4">
+            <GraduationCap class="w-3.5 h-3.5" />
+            Pendidikan Formal
+          </span>
+          <p class="text-xs font-medium text-sky-600 mb-1">Sarjana (S1) • 2019 - 2023</p>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Komunikasi dan Penyiaran Islam
+          </h3>
+          <p class="text-sm text-slate-500 mt-2">
+            UIN Syarif Hidayatullah Jakarta
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Fokus: Komunikasi Massa &amp; Media</span>
+          <span class="font-semibold text-slate-800">IPK 3.74</span>
+        </div>
+      </div>
+
+      <!-- Tools & Software Skills -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
+        <div class="flex items-center gap-2 mb-1">
+          <Wrench class="w-4 h-4 text-sky-500" />
+          <h3 class="text-base font-bold text-slate-900">Tools &amp; Software Skills</h3>
+        </div>
+        <p class="text-xs text-slate-500 mb-5">
+          Perangkat yang digunakan sehari-hari untuk riset, produksi konten, dan analisis performa.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {
+            tools.map((tool) => (
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/80 border border-slate-100 hover:border-sky-200 transition-colors">
+                <div class="w-9 h-9 rounded-lg bg-sky-500 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  {tool.abbr}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-900 truncate">{tool.name}</p>
+                  <p class="text-[11px] text-slate-500 truncate">{tool.role}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Keahlian & Kompetensi -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
+        <div class="flex items-center gap-2 mb-4">
+          <Award class="w-4 h-4 text-sky-500" />
+          <h3 class="text-base font-bold text-slate-900">Keahlian &amp; Kompetensi</h3>
+        </div>
+        <ul class="space-y-2.5">
+          {
+            competencies.map((item) => (
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm">
+                <span class="font-medium text-slate-700">{item.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-600 font-semibold text-[11px]">
+                  {item.level}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Keahlian & Industri Niche -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
+        <div class="flex items-center gap-2 mb-4">
+          <Briefcase class="w-4 h-4 text-sky-500" />
+          <h3 class="text-base font-bold text-slate-900">Keahlian &amp; Industri Niche</h3>
+        </div>
+        <ul class="space-y-2.5">
+          {
+            niches.map((niche) => (
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm font-medium text-slate-700">
+                <span>{niche}</span>
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

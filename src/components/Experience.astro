@@ -1,0 +1,104 @@
+---
+import { Briefcase, CheckCircle2 } from 'lucide-astro';
+
+const experiences = [
+  {
+    company: 'PT. Paragon Technology',
+    role: 'DC Marketing & Event',
+    period: '2023 - Sekarang',
+    badge: 'Full-Time • On-Site',
+    summary:
+      'Merancang dan mengeksekusi aktivitas promosi serta event untuk berbagai brand kecantikan seperti Wardah, Emina, Make Over, dan Kahf di area distribusi.',
+    points: [
+      'Mengelola aktivasi brand & visual merchandising di toko serta event.',
+      'Berkoordinasi dengan tim sales dan promotor untuk mencapai target penjualan.',
+      'Menyusun laporan evaluasi kampanye dan efektivitas promosi.',
+    ],
+    footerLabel: 'Beauty & Retail',
+  },
+  {
+    company: 'Indoweb.id',
+    role: 'Content Writer & SEO Specialist',
+    period: '2022 - 2023',
+    badge: null,
+    summary:
+      'Bertanggung jawab atas produksi artikel SEO-friendly untuk berbagai topik teknologi, bisnis, dan gaya hidup guna meningkatkan trafik organik.',
+    points: [
+      'Menulis 100+ artikel SEO dengan riset keyword terstruktur.',
+      'Mengoptimalkan struktur heading, meta description, dan internal link.',
+      'Meningkatkan visibilitas artikel di halaman pertama pencarian Google.',
+    ],
+    footerLabel: 'Digital Media',
+  },
+  {
+    company: 'Sendok',
+    role: 'Admin & Social Media',
+    period: '2021 - 2022',
+    badge: null,
+    summary:
+      'Mengelola operasional media sosial dan komunikasi pelanggan untuk meningkatkan engagement serta mendukung konversi penjualan harian.',
+    points: [
+      'Menyusun content calendar harian untuk Instagram dan TikTok.',
+      'Membuat copywriting promosi yang menarik dan responsif.',
+      'Mengelola interaksi pelanggan dan pelaporan performa mingguan.',
+    ],
+    footerLabel: 'F&B & Culinary',
+  },
+];
+---
+
+<section id="pengalaman" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="mb-10">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold tracking-wide uppercase mb-3">
+        <Briefcase class="w-3.5 h-3.5" />
+        Pengalaman Profesional
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+        Pengalaman Kerja
+      </h2>
+      <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+        Perjalanan profesional dalam penulisan konten SEO, manajemen media sosial, hingga aktivasi pemasaran lapangan (FMCG).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        experiences.map((exp) => (
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-sky-200 transition-all">
+            <div>
+              <div class="mb-4">
+                <h3 class="text-lg font-bold text-slate-900">{exp.company}</h3>
+                <p class="text-sm font-semibold text-sky-600 mt-0.5">{exp.role}</p>
+                <p class="text-xs text-slate-400 mt-1">{exp.period}</p>
+                {exp.badge && (
+                  <span class="inline-block mt-2.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold">
+                    {exp.badge}
+                  </span>
+                )}
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                {exp.summary}
+              </p>
+
+              <ul class="space-y-2.5">
+                {exp.points.map((point) => (
+                  <li class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
+                    <CheckCircle2 class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-400">{exp.footerLabel}</span>
+              <span class="font-semibold text-sky-600">Verified Role</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

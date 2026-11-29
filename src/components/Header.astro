@@ -1,0 +1,44 @@
+---
+const navItems = [
+  { label: 'Beranda', href: '#beranda' },
+  { label: 'Profil', href: '#profil' },
+  { label: 'Pendidikan', href: '#pendidikan' },
+  { label: 'Pengalaman', href: '#pengalaman' },
+  { label: 'Portofolio', href: '#portofolio' },
+  { label: 'Kontak', href: '#kontak' },
+];
+---
+
+<header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#beranda" class="flex items-center gap-2 font-bold text-slate-900 tracking-tight text-sm sm:text-base">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span>
+      <span>Faradila.</span>
+    </a>
+
+    <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/60">
+      {
+        navItems.map((item, idx) => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all',
+              idx === 0
+                ? 'bg-sky-500 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/70',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href="#kontak"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shadow-sm shadow-sky-500/20 transition-colors"
+    >
+      Hubungi Saya
+    </a>
+  </div>
+</header>

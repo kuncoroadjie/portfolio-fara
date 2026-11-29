@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title = 'Faradila Virginia Agatha — Digital Marketing, Content Writer & Creative Strategist',
+  description = 'Portfolio Faradila Virginia Agatha. Berpengalaman dalam konten kreatif dan digital marketing, meliputi SEO, pengelolaan media sosial, serta strategi promosi untuk meningkatkan brand awareness, visibilitas, dan penjualan.',
+  image = '/og-image.png',
+  canonicalURL = new URL(Astro.url.pathname, Astro.site).toString(),
+} = Astro.props;
+
+const imageURL = new URL(image, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Faradila Virginia Agatha',
+    jobTitle: 'Digital Marketing, Content Writer & Creative Strategist',
+    description,
+    url: canonicalURL,
+    email: 'mailto:faradilavirginia@gmail.com',
+    sameAs: [
+      'https://www.linkedin.com/in/faradila-virginia-agatha',
+    ],
+    knowsAbout: [
+      'SEO Content Strategy',
+      'Digital Marketing',
+      'Social Media Marketing',
+      'Copywriting',
+      'Creative Strategy',
+      'Brand Awareness',
+      'Event & Visual Merchandising',
+    ],
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'UIN Syarif Hidayatullah Jakarta',
+    },
+  },
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Faradila Virginia Agatha, Digital Marketing, Content Writer, Creative Strategist, SEO Content, Social Media Marketing, Portfolio Digital Marketing Indonesia"
+    />
+    <meta name="author" content="Faradila Virginia Agatha" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Faradila Virginia Agatha" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageURL} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="antialiased selection:bg-sky-200 selection:text-sky-950">
+    <slot />
+  </body>
+</html>
