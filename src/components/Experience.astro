@@ -1,12 +1,12 @@
 ---
-import { Briefcase, CheckCircle2 } from 'lucide-astro';
+import { CheckCircle2, Trophy } from 'lucide-astro';
 
 const experiences = [
   {
     company: 'PT. Paragon Technology',
     role: 'DC Marketing & Event',
     period: '2023 - Sekarang',
-    badge: 'Full-Time • On-Site',
+    badge: 'Best Achievement 2026 – PT. Paragon DC Kediri',
     summary:
       'Merancang dan mengeksekusi aktivitas promosi serta event untuk berbagai brand kecantikan seperti Wardah, Emina, Make Over, dan Kahf di area distribusi.',
     points: [
@@ -47,18 +47,17 @@ const experiences = [
 ];
 ---
 
-<section id="pengalaman" class="py-16 sm:py-20 bg-white">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+<section id="pengalaman" class="min-h-screen flex items-center py-16 sm:py-20 bg-white">
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
     <div class="mb-10">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold tracking-wide uppercase mb-3">
-        <Briefcase class="w-3.5 h-3.5" />
-        Pengalaman Profesional
-      </span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-600 mb-2">
         Pengalaman Kerja
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Rekam Jejak <span class="font-editorial italic font-normal text-sky-600">Profesional</span>
       </h2>
       <p class="mt-2 text-sm text-slate-600 max-w-2xl">
-        Perjalanan profesional dalam penulisan konten SEO, manajemen media sosial, hingga aktivasi pemasaran lapangan (FMCG).
+        Perjalanan karier dalam penulisan konten SEO, manajemen media sosial, hingga aktivasi pemasaran lapangan.
       </p>
     </div>
 
@@ -72,8 +71,9 @@ const experiences = [
                 <p class="text-sm font-semibold text-sky-600 mt-0.5">{exp.role}</p>
                 <p class="text-xs text-slate-400 mt-1">{exp.period}</p>
                 {exp.badge && (
-                  <span class="inline-block mt-2.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold">
-                    {exp.badge}
+                  <span class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-semibold">
+                    <Trophy class="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                    <span>{exp.badge}</span>
                   </span>
                 )}
               </div>

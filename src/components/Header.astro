@@ -21,6 +21,7 @@ const navItems = [
         navItems.map((item, idx) => (
           <a
             href={item.href}
+            data-nav-link
             class:list={[
               'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all',
               idx === 0
@@ -42,3 +43,45 @@ const navItems = [
     </a>
   </div>
 </header>
+
+<script>
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+  const activeClasses = ['bg-sky-500', 'text-white', 'shadow-sm'];
+  const inactiveClasses = ['text-slate-600', 'hover:text-slate-900', 'hover:bg-white/70'];
+
+  function setActiveLink(targetHref: string) {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === targetHref;
+      link.classList.remove(...(isMatch ? inactiveClasses : activeClasses));
+      link.classList.add(...(isMatch ? activeClasses : inactiveClasses));
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      if (href) setActiveLink(href);
+    });
+  });
+
+  const sections = Array.from(navLinks)
+    .map((link) => link.getAttribute('href'))
+    .filter((href): href is string => Boolean(href))
+    .map((href) => document.querySelector(href))
+    .filter((el): el is Element => Boolean(el));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (visible?.target.id) {
+        setActiveLink(`#${visible.target.id}`);
+      }
+    },
+    { rootMargin: '-35% 0px -45% 0px', threshold: [0.1, 0.3, 0.6] }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+</script>

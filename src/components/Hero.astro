@@ -1,59 +1,59 @@
 ---
-import { ArrowRight, Mail, Sparkles, PenTool, Share2, Award } from 'lucide-astro';
-
-const highlights = [
-  { icon: Sparkles, label: 'SEO Specialist' },
-  { icon: PenTool, label: 'Content Writer' },
-  { icon: Share2, label: 'Social Media' },
-  { icon: Award, label: 'Creative Strategist' },
-];
+import { ArrowRight, Mail, ChevronDown } from 'lucide-astro';
 ---
 
-<section id="beranda" class="hero-glow relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-semibold mb-6">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      Open to Work &amp; Collaboration
+<section id="beranda" class="hero-grid hero-glow relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center py-16 sm:py-20 border-b border-slate-100">
+  <div class="w-full max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-slate-700 text-xs font-medium mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Open to Work &amp; Strategic Collaboration</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.06]">
+        Faradila Virginia{' '}
+        <span class="font-editorial italic font-normal text-sky-600">Agatha</span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base font-semibold tracking-wide uppercase text-slate-500">
+        Digital Marketing <span class="text-sky-400 mx-1.5">•</span> Content Writer <span class="text-sky-400 mx-1.5">•</span> Creative Strategist
+      </p>
+
+      <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
+        Menghubungkan <span class="text-slate-900 font-medium">riset SEO</span>, <span class="text-slate-900 font-medium">storytelling kreatif</span>, dan <span class="text-slate-900 font-medium">aktivasi brand</span> untuk mendorong pertumbuhan organik, visibilitas, dan konversi bisnis.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="#portofolio"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 transition-all"
+        >
+          Eksplorasi Portofolio
+          <ArrowRight class="w-4 h-4" />
+        </a>
+        <a
+          href="#kontak"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-sky-50 text-sky-700 text-sm font-semibold border border-sky-200 shadow-xs transition-all"
+        >
+          <Mail class="w-4 h-4 text-sky-500" />
+          Hubungi Saya
+        </a>
+      </div>
     </div>
 
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-      Faradila Virginia Agatha
-    </h1>
-
-    <p class="mt-4 text-base sm:text-lg font-semibold text-sky-600">
-      Digital Marketing • Content Writer • Creative Strategist
-    </p>
-
-    <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
-      Berpengalaman dalam konten kreatif dan digital marketing, meliputi SEO, pengelolaan media sosial, serta strategi promosi untuk meningkatkan brand awareness, visibilitas, dan penjualan.
-    </p>
-
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+    <!-- Scroll Indicator -->
+    <div class="mt-32 flex justify-center">
       <a
-        href="#portofolio"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all"
+        href="#profil"
+        aria-label="Scroll ke Profil"
+        class="group inline-flex flex-col items-center gap-2 text-xs font-medium text-slate-400 hover:text-sky-600 transition-colors"
       >
-        Lihat Portofolio
-        <ArrowRight class="w-4 h-4" />
+        <span>Scroll untuk eksplorasi</span>
+        <span class="w-6 h-10 rounded-full border-2 border-slate-300 group-hover:border-sky-400 flex items-start justify-center p-1.5 transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-bounce"></span>
+        </span>
+        <ChevronDown class="w-4 h-4 text-sky-500 animate-bounce" />
       </a>
-      <a
-        href="#kontak"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-200 shadow-xs transition-all"
-      >
-        <Mail class="w-4 h-4 text-sky-500" />
-        Hubungi Saya
-      </a>
-    </div>
-
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-slate-500">
-      {
-        highlights.map((item) => (
-          <div class="flex items-center gap-1.5">
-            <item.icon class="w-3.5 h-3.5 text-sky-500" />
-            <span>{item.label}</span>
-          </div>
-        ))
-      }
     </div>
   </div>
 </section>
