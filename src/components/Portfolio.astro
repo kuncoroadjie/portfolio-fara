@@ -1,114 +1,701 @@
 ---
-import { ArrowUpRight, FileText, Share2, Sparkles } from 'lucide-astro';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Search,
+  Sparkles,
+  TrendingUp,
+  X,
+} from "lucide-astro";
+import { getLang } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const isEn = lang === "en";
+
+const categories = isEn
+  ? [
+      { id: "all", label: "All Works (03)" },
+      { id: "brand", label: "Brand & Event" },
+      { id: "seo", label: "SEO & Content" },
+      { id: "social", label: "Social Media" },
+    ]
+  : [
+      { id: "all", label: "Semua Projek" },
+      { id: "brand", label: "Brand & Event" },
+      { id: "seo", label: "SEO & Content" },
+      { id: "social", label: "Social Media" },
+    ];
 
 const projects = [
   {
-    category: 'SEO & CONTENT WRITING',
-    title: 'Editorial & SEO Content Strategy',
-    badge: 'Indoweb.id',
-    badgeColor: 'bg-sky-500 text-white',
-    description:
-      'Pembuatan konten artikel berbasis riset kata kunci, optimasi on-page, dan penulisan editorial untuk meningkatkan trafik organik di mesin pencari Google.',
-    tags: ['Copywriting', 'SEO'],
-    icon: FileText,
-    gradient: 'from-sky-500 to-cyan-600',
+    id: "02",
+    filterKey: "brand",
+    discipline: "Brand & Event",
+    brand: "Paragon Group",
+    title: "Brand Strategy & Event Activation",
+    description: isEn
+      ? "Involved in executing promotional activities and managing visual merchandising for four Paragon brands across the DC Kediri distribution area."
+      : "Terlibat dalam pelaksanaan aktivitas promosi dan pengelolaan visual merchandising untuk empat brand Paragon di area distribusi DC Kediri.",
+    deliverables: [
+      "Event Activation",
+      "Visual Merchandising",
+      "Area Promotion",
+    ],
+    strategy: {
+      fokus: isEn
+        ? "Setting up and arranging product displays to attract consumer attention while supporting thematic booths and promotional activities."
+        : "Menyiapkan dan menata display produk agar lebih menarik perhatian konsumen serta mendukung pelaksanaan booth dan aktivitas promosi tematik.",
+      eksekusi: isEn
+        ? "Coordinating visual merchandising needs and promotional activities across four Paragon brands in the distribution area."
+        : "Mengkoordinasikan kebutuhan visual merchandising dan kegiatan promosi lintas empat brand Paragon di area distribusi.",
+    },
+    metrics: [
+      {
+        value: isEn ? "4 Brands" : "4 Brand Paragon",
+        label: "Wardah, Emina, Make Over & Kahf",
+      },
+      { value: "2026", label: "Best Achievement — DC Kediri" },
+      {
+        value: "DC Kediri",
+        label: isEn
+          ? "Distribution Area Activation"
+          : "Aktivasi Area Distribusi",
+      },
+    ],
   },
   {
-    category: 'SOCIAL MEDIA MARKETING',
-    title: 'Social Media, Brand & Creative Strategy',
-    badge: 'Sendok',
-    badgeColor: 'bg-sky-100 text-sky-700',
-    description:
-      'Perencanaan konten harian, pengelolaan kampanye media sosial, serta penyusunan copywriting kreatif yang relevan dengan target audiens dan tren terkini.',
-    tags: ['Social Media', 'Content Plan', 'Copywriting'],
-    icon: Share2,
-    gradient: 'from-blue-500 to-sky-500',
+    id: "01",
+    filterKey: "seo",
+    discipline: "SEO & Content",
+    brand: "Indoweb.id",
+    title: "SEO Optimization & Content Strategy",
+    description: isEn
+      ? "Developed website articles based on keyword research and audience search intent, focusing on informative, accessible content aligned with SEO best practices."
+      : "Mengembangkan artikel website berdasarkan riset kata kunci dan kebutuhan pencarian audiens, dengan fokus pada konten informatif yang mudah dipahami serta sesuai praktik optimasi SEO.",
+    deliverables: ["Keyword Research", "On-Page SEO", "Meta & Internal Link"],
+    strategy: {
+      fokus: isEn
+        ? "Conducting keyword research to define article topics, structuring headings, meta descriptions, and internal links."
+        : "Melakukan riset keyword untuk menentukan topik artikel, mengatur struktur heading, meta description, dan internal link.",
+      eksekusi: isEn
+        ? "Writing and optimizing over 100 SEO articles to boost search engine visibility and achieve first-page Google rankings."
+        : "Menulis dan mengoptimalkan lebih dari 100 artikel SEO untuk meningkatkan visibilitas website dan mencapai halaman pertama Google.",
+    },
+    metrics: [
+      {
+        value: "100+",
+        label: isEn ? "SEO Articles Published" : "Artikel SEO Dipublikasikan",
+      },
+      {
+        value: "Page 1",
+        label: isEn
+          ? "Google First-Page Rankings"
+          : "Peringkat Halaman Pertama Google",
+      },
+    ],
   },
   {
-    category: 'EVENT & BRAND ACTIVATION',
-    title: 'Big Set Meriah: Event & Visual Merchandising',
-    badge: 'Paragon',
-    badgeColor: 'bg-slate-900 text-white',
-    description:
-      'Pengelolaan aktivasi event skala besar, penataan visual merchandising, dan koordinasi tim lapangan untuk mendorong brand awareness dan penjualan langsung.',
-    tags: ['Brand Event', 'Activation', 'Visual Merchandising'],
-    icon: Sparkles,
-    gradient: 'from-cyan-600 to-teal-500',
+    id: "03",
+    filterKey: "social",
+    discipline: "Social Media",
+    brand: "Scndols",
+    title: "Social Media & Creative Copywriting",
+    description: isEn
+      ? "Managed social media content planning and production to support product promotions and build meaningful audience engagement."
+      : "Mengelola perencanaan dan produksi konten media sosial untuk mendukung promosi produk dan membangun interaksi dengan audiens.",
+    deliverables: [
+      "Content Calendar",
+      "Promotional Copywriting",
+      "Video Production",
+    ],
+    strategy: {
+      fokus: isEn
+        ? "Building Instagram & TikTok content calendars, developing creative ideas and video scripts, and adapting to current trends."
+        : "Menyusun kalender konten Instagram dan TikTok, mengembangkan ide kreatif serta naskah video, dan menyesuaikan konten dengan tren.",
+      eksekusi: isEn
+        ? "Crafting promotional copywriting and supporting customer communication and engagement across channels."
+        : "Membuat copywriting untuk kebutuhan promosi serta mendukung komunikasi dan interaksi dengan pelanggan.",
+    },
+    metrics: [
+      { value: "IG & TT", label: "Instagram & TikTok Management" },
+      {
+        value: "Daily",
+        label: "Content Calendar & Copywriting",
+      },
+    ],
   },
 ];
+
+const paragonProject = projects[0];
+const seoProject = projects[1];
+const socialProject = projects[2];
 ---
 
-<section id="portofolio" class="min-h-screen flex items-center py-16 sm:py-20 bg-slate-50/70 border-t border-slate-100">
-  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mb-10">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-600 mb-2">
-        Portofolio
-      </p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Studi Kasus &amp; <span class="font-editorial italic font-normal text-sky-600">Karya Pilihan</span>
-      </h2>
-      <p class="mt-2 text-sm text-slate-600">
-        Implementasi strategi SEO, manajemen media sosial, dan aktivasi brand di lapangan.
-      </p>
+<section
+  id="portofolio"
+  class="py-20 sm:py-28 paper-grain border-b border-[#141418]/10 relative overflow-hidden"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <!-- Section Heading -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+      <div>
+        <span class="font-mono-studio text-[11px] font-bold uppercase tracking-[0.2em] text-[#2653D4]">
+          {isEn ? "04 · Works & Case Studies" : "04 · Projek & Studi Kasus"}
+        </span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#141418] leading-[1.03]">
+          {isEn ? "selected" : "portfolio"}{" "}
+          <span class="font-editorial italic font-normal text-[1.1em] text-[#2653D4]">
+            {isEn ? "works" : "pilihan"}
+          </span>
+          <span class="text-[#FF7A2F]">.</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#5A5965] max-w-xl">
+          {isEn
+            ? "A selection of projects representing my experience in developing content, managing brands, and executing marketing activities—both digitally and on the ground."
+            : "Berikut beberapa proyek yang merepresentasikan pengalaman saya dalam mengembangkan konten, mengelola brand, dan menjalankan aktivitas pemasaran, baik melalui kanal digital maupun secara langsung."}
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
     </div>
 
-    <div class="space-y-6">
-      {
-        projects.map((project) => (
-          <article class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden hover:shadow-md transition-shadow">
-            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between gap-4 mb-3">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-sky-600">
-                      <project.icon class="w-3.5 h-3.5" />
-                      {project.category}
-                    </span>
-                    <span class:list={['px-2.5 py-0.5 rounded-full text-[11px] font-semibold', project.badgeColor]}>
-                      {project.badge}
-                    </span>
-                  </div>
+    <!-- Case Studies -->
+    <div id="portfolio-grid" class="space-y-8">
+      <!-- Case Study 01 -->
+      <article
+        data-project-card={paragonProject.filterKey}
+        class="group relative rounded-[2.25rem] bg-[#67755A] text-white p-7 sm:p-10 lg:p-12 overflow-hidden shadow-[0_26px_60px_-24px_rgba(62,74,51,0.45)] reveal"
+      >
+        <!-- Decorative Highlight -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"
+        ></div>
 
-                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                    {project.title}
-                  </h3>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Details -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3.5 py-1 rounded-full bg-white text-[#141418] font-mono-studio text-[10px] font-bold uppercase tracking-wider">
+                {paragonProject.brand}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 font-mono-studio text-[10px] font-bold uppercase tracking-wider text-white">
+                {paragonProject.discipline}
+              </span>
+            </div>
 
-                  <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                    {project.description}
-                  </p>
+            <div>
+              <h3 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.08]">
+                {paragonProject.title}
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-white/88 leading-relaxed max-w-2xl">
+                {paragonProject.description}
+              </p>
+            </div>
 
-                  <div class="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag) => (
-                      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
-                        {tag}
+            <!-- Scope -->
+            <ul class="space-y-2 text-xs sm:text-sm text-white/90">
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-[#C6F68D] shrink-0 mt-0.5" />
+                <span>{paragonProject.strategy.fokus}</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <CheckCircle2 class="w-4 h-4 text-[#C6F68D] shrink-0 mt-0.5" />
+                <span>{paragonProject.strategy.eksekusi}</span>
+              </li>
+            </ul>
+
+            <!-- Metrics -->
+            <div>
+              <p class="font-mono-studio text-[10px] font-bold uppercase tracking-widest text-white/75 mb-3">
+                Result &amp; Impact
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {paragonProject.metrics.map((m) => (
+                  <div class="rounded-2xl bg-[#141418] p-4 border border-white/10 shadow-md">
+                    <p class="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center gap-1.5">
+                      <span>{m.value}</span>
+                      <span class="text-[#22C55E] text-lg" aria-hidden="true">
+                        ↑
                       </span>
-                    ))}
+                    </p>
+                    <p class="mt-1 text-[11px] text-white/75 leading-snug">
+                      {m.label}
+                    </p>
                   </div>
-                </div>
+                ))}
+              </div>
+            </div>
 
-                <div>
-                  <a
-                    href="#kontak"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 hover:border-sky-300 hover:bg-sky-50 text-xs font-semibold text-slate-700 hover:text-sky-700 transition-colors"
-                  >
-                    Lihat Detail Project
-                    <ArrowUpRight class="w-3.5 h-3.5" />
-                  </a>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-open-modal={paragonProject.id}
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#141418] hover:bg-[#FF7A2F] hover:text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                <span>{isEn ? "Strategy Breakdown" : "Bedah Strategi"}</span>
+                <ArrowUpRight class="w-3.5 h-3.5" />
+              </button>
+              <div class="flex flex-wrap gap-1.5">
+                {paragonProject.deliverables.map((tag) => (
+                  <span class="px-2.5 py-1 rounded-full bg-white/12 border border-white/20 font-mono-studio text-[10px] text-white/90">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Preview -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-full max-w-[340px] py-4">
+              <!-- Brand List Card -->
+              <div class="rounded-3xl bg-[#546148] border border-white/20 p-5 -rotate-3 shadow-lg transition-transform duration-500 group-hover:-rotate-6">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono-studio text-[10px] uppercase tracking-wider text-white/80">
+                    Paragon Group · DC Kediri
+                  </span>
+                  <Sparkles class="w-4 h-4 text-[#C6F68D]" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  {["Wardah", "Emina", "Make Over", "Kahf"].map((brand) => (
+                    <div class="rounded-xl bg-white/12 border border-white/15 px-3 py-2.5 text-center">
+                      <span class="font-display text-xs font-bold text-white">
+                        {brand}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div class="lg:col-span-5 min-h-[220px] bg-gradient-to-br p-6 flex items-center justify-center relative overflow-hidden">
-                <div class:list={['absolute inset-0 bg-gradient-to-br opacity-90', project.gradient]}></div>
-                <div class="relative z-10 text-center text-white p-6 rounded-xl bg-white/10 backdrop-blur-xs border border-white/20 max-w-xs">
-                  <project.icon class="w-10 h-10 mx-auto mb-3 opacity-90" />
-                  <p class="font-bold text-base">{project.title}</p>
-                  <p class="text-xs text-white/80 mt-1">Dokumentasi &amp; Studi Kasus</p>
+              <!-- Activation Card -->
+              <div class="relative -mt-6 ml-4 sm:ml-8 rounded-3xl bg-white text-[#141418] p-5 rotate-2 shadow-2xl border border-[#141418]/10 transition-transform duration-500 group-hover:rotate-0">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#141418]/10 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#67755A] text-white font-mono-studio text-[9px] font-bold uppercase">
+                    Visual Merchandising
+                  </span>
+                  <span class="font-mono-studio text-[10px] font-bold text-[#16A34A]">
+                    BEST 2026 ★
+                  </span>
+                </div>
+                <p class="font-editorial italic text-2xl text-[#141418] leading-tight">
+                  Field &amp; Area Activation
+                </p>
+                <p class="mt-1.5 text-xs text-[#5A5965] leading-relaxed">
+                  {isEn
+                    ? "In-store display execution, thematic booth activations, and boosting consumer appeal across distribution areas."
+                    : "Eksekusi display toko, aktivasi booth tematik, dan peningkatan daya tarik konsumen di area distribusi."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case Studies 02 & 03 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Case Study 02 -->
+        <article
+          data-project-card={seoProject.filterKey}
+          class="group rounded-[2.25rem] bg-white border border-[#141418]/12 p-7 sm:p-9 shadow-[0_18px_48px_-22px_rgba(20,20,24,0.16)] flex flex-col justify-between reveal"
+        >
+          <div>
+            <!-- Tags -->
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#EEF3FF] border border-[#2653D4]/25 font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#2653D4]">
+                  {seoProject.brand}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#F7F4EC] border border-[#141418]/10 font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#5A5965]">
+                  {seoProject.discipline}
+                </span>
+              </div>
+              <span class="font-mono-studio text-xs font-bold text-[#141418]/30">
+                #02
+              </span>
+            </div>
+
+            <!-- SEO Preview -->
+            <div class="rounded-3xl bg-[#EEF3FF] border border-[#2653D4]/20 p-5 mb-6 transition-transform duration-300 group-hover:scale-[1.01]">
+              <div class="rounded-2xl bg-white border border-[#141418]/10 p-4 shadow-xs">
+                <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#141418]/8">
+                  <div class="flex items-center gap-2">
+                    <Search class="w-3.5 h-3.5 text-[#2653D4]" />
+                    <span class="font-mono-studio text-[11px] text-[#5A5965]">
+                      keyword: artikel seo organik
+                    </span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-[#16A34A]/12 text-[#15803D] font-mono-studio text-[9px] font-bold">
+                    #1 SERP
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2.5 w-3/4 rounded-full bg-[#2653D4]/25"></div>
+                  <div class="h-2 w-full rounded-full bg-[#141418]/8"></div>
+                  <div class="h-2 w-5/6 rounded-full bg-[#141418]/8"></div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-[#141418]/8 flex items-center justify-between text-[11px] font-bold text-[#2653D4]">
+                  <span class="inline-flex items-center gap-1">
+                    <TrendingUp class="w-3.5 h-3.5" />
+                    <span>Organic Traffic Growth</span>
+                  </span>
+                  <span class="font-mono-studio text-[10px]">
+                    H1–H3 · Internal Link
+                  </span>
                 </div>
               </div>
             </div>
-          </article>
-        ))
-      }
+
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] leading-snug">
+              {seoProject.title}
+            </h3>
+            <p class="mt-3 text-sm text-[#5A5965] leading-relaxed">
+              {seoProject.description}
+            </p>
+
+            <!-- Deliverables -->
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {seoProject.deliverables.map((tag) => (
+                <span class="px-2.5 py-1 rounded-full bg-[#F7F4EC] border border-[#141418]/10 font-mono-studio text-[10px] font-semibold text-[#141418]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#141418]/10 space-y-5">
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 gap-3">
+              {seoProject.metrics.map((m) => (
+                <div class="rounded-2xl bg-[#141418] p-3.5 text-white">
+                  <p class="font-display text-xl sm:text-2xl font-extrabold flex items-center gap-1">
+                    <span>{m.value}</span>
+                    <span class="text-[#22C55E] text-base" aria-hidden="true">
+                      ↑
+                    </span>
+                  </p>
+                  <p class="mt-1 text-[11px] text-white/75 leading-tight">
+                    {m.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-modal={seoProject.id}
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2653D4] hover:bg-[#141418] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                <span>{isEn ? "Strategy Breakdown" : "Bedah Strategi"}</span>
+                <ArrowUpRight class="w-3.5 h-3.5" />
+              </button>
+              <a
+                href="#kontak"
+                class="text-xs font-bold text-[#5A5965] hover:text-[#141418] transition-colors"
+              >
+                {isEn ? "Collaborate →" : "Kolaborasi →"}
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 03 -->
+        <article
+          data-project-card={socialProject.filterKey}
+          class="group rounded-[2.25rem] bg-[#FFF4EB] border border-[#FF7A2F]/25 p-7 sm:p-9 shadow-[0_18px_48px_-22px_rgba(255,122,47,0.18)] flex flex-col justify-between reveal reveal-delay-100"
+        >
+          <div>
+            <!-- Tags -->
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#FF7A2F] font-mono-studio text-[10px] font-bold uppercase tracking-wider text-white">
+                  {socialProject.brand}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white border border-[#FF7A2F]/25 font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
+                  {socialProject.discipline}
+                </span>
+              </div>
+              <span class="font-mono-studio text-xs font-bold text-[#141418]/30">
+                #03
+              </span>
+            </div>
+
+            <!-- Social Preview -->
+            <div class="rounded-3xl bg-white border border-[#FF7A2F]/20 p-5 mb-6 transition-transform duration-300 group-hover:scale-[1.01]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#141418]">
+                  IG &amp; TikTok Content Grid
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FF7A2F]/15 text-[#C2410C] font-mono-studio text-[9px] font-bold">
+                  ACTIVE FEED
+                </span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="rounded-xl bg-[#FF7A2F] p-2.5 text-white flex flex-col justify-between h-16">
+                  <span class="font-mono-studio text-[8px] uppercase">
+                    Reels
+                  </span>
+                  <span class="text-[10px] font-bold">Hook</span>
+                </div>
+                <div class="rounded-xl bg-[#EEF3FF] border border-[#2653D4]/20 p-2.5 text-[#2653D4] flex flex-col justify-between h-16">
+                  <span class="font-mono-studio text-[8px] uppercase">
+                    Slide
+                  </span>
+                  <span class="text-[10px] font-bold">Promo</span>
+                </div>
+                <div class="rounded-xl bg-[#141418] p-2.5 text-white flex flex-col justify-between h-16">
+                  <span class="font-mono-studio text-[8px] uppercase">
+                    TikTok
+                  </span>
+                  <span class="text-[10px] font-bold">Trend</span>
+                </div>
+                <div class="rounded-xl bg-[#EEF5EE] border border-[#16A34A]/20 p-2.5 text-[#15803D] flex flex-col justify-between h-16">
+                  <span class="font-mono-studio text-[8px] uppercase">
+                    Story
+                  </span>
+                  <span class="text-[10px] font-bold">Q&amp;A</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] leading-snug">
+              {socialProject.title}
+            </h3>
+            <p class="mt-3 text-sm text-[#5A5965] leading-relaxed">
+              {socialProject.description}
+            </p>
+
+            <!-- Deliverables -->
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {socialProject.deliverables.map((tag) => (
+                <span class="px-2.5 py-1 rounded-full bg-white border border-[#141418]/10 font-mono-studio text-[10px] font-semibold text-[#141418]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-[#FF7A2F]/20 space-y-5">
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 gap-3">
+              {socialProject.metrics.map((m) => (
+                <div class="rounded-2xl bg-[#141418] p-3.5 text-white">
+                  <p class="font-display text-xl sm:text-2xl font-extrabold flex items-center gap-1">
+                    <span>{m.value}</span>
+                    <span class="text-[#22C55E] text-base" aria-hidden="true">
+                      ↑
+                    </span>
+                  </p>
+                  <p class="mt-1 text-[11px] text-white/75 leading-tight">
+                    {m.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-modal={socialProject.id}
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FF7A2F] hover:bg-[#141418] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                <span>{isEn ? "Strategy Breakdown" : "Bedah Strategi"}</span>
+                <ArrowUpRight class="w-3.5 h-3.5" />
+              </button>
+              <a
+                href="#kontak"
+                class="text-xs font-bold text-[#5A5965] hover:text-[#141418] transition-colors"
+              >
+                {isEn ? "Collaborate →" : "Kolaborasi →"}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Closing Statement -->
+    <div class="mt-10 rounded-[2rem] bg-white border border-[#141418]/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs reveal">
+      <div class="max-w-2xl">
+        <p class="font-display text-lg sm:text-xl font-extrabold text-[#141418]">
+          {isEn
+            ? "From planning to execution."
+            : "Dari perencanaan hingga pelaksanaan."}
+        </p>
+        <p class="mt-1 text-xs sm:text-sm text-[#5A5965] leading-relaxed">
+          {isEn
+            ? "I am experienced across the marketing process—from developing ideas and preparing communication materials to executing promotional activities on the ground."
+            : "Saya terbiasa terlibat dalam berbagai proses pemasaran, mulai dari mengembangkan ide, menyiapkan materi komunikasi, hingga menjalankan aktivitas promosi secara langsung."}
+        </p>
+      </div>
+      <a
+        href="#kontak"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141418] hover:bg-[#2653D4] text-white text-xs font-bold shrink-0 self-start sm:self-auto transition-colors"
+      >
+        <span>{isEn ? "Contact Me" : "Hubungi Saya"}</span>
+        <ArrowUpRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#141418]/55 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-xl rounded-[2rem] bg-white border border-[#141418]/12 text-[#141418] p-6 sm:p-8 shadow-[0_32px_90px_rgba(20,20,24,0.28)]">
+      <button
+        type="button"
+        id="close-modal-btn"
+        aria-label="Tutup detail studi kasus"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F7F4EC] hover:bg-[#141418] hover:text-white border border-[#141418]/12 flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <X class="w-4 h-4" />
+      </button>
+
+      <div class="space-y-5">
+        <div>
+          <span
+            id="modal-brand"
+            class="inline-block px-3 py-1 rounded-full bg-[#EEF3FF] border border-[#2653D4]/25 font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#2653D4]"
+          ></span>
+          <h3
+            id="modal-title"
+            class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#141418] leading-tight pr-8"
+          ></h3>
+          <p
+            id="modal-desc"
+            class="mt-2.5 text-sm text-[#5A5965] leading-relaxed"
+          ></p>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <div class="rounded-2xl bg-[#F7F4EC] border border-[#141418]/10 p-4">
+            <p class="font-mono-studio text-[10px] font-bold uppercase tracking-widest text-[#2653D4] mb-1">
+              {isEn ? "Strategy Focus" : "Fokus Strategi"}
+            </p>
+            <p
+              id="modal-fokus"
+              class="text-xs sm:text-sm text-[#141418] leading-relaxed"
+            ></p>
+          </div>
+          <div class="rounded-2xl bg-[#FFF4EB] border border-[#FF7A2F]/20 p-4">
+            <p class="font-mono-studio text-[10px] font-bold uppercase tracking-widest text-[#C2410C] mb-1">
+              {isEn
+                ? "Field & Content Execution"
+                : "Eksekusi Lapangan & Konten"}
+            </p>
+            <p
+              id="modal-eksekusi"
+              class="text-xs sm:text-sm text-[#141418] leading-relaxed"
+            ></p>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#141418]/10">
+          <div id="modal-deliverables" class="flex flex-wrap gap-1.5"></div>
+          <a
+            href="#kontak"
+            id="modal-cta-link"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141418] hover:bg-[#FF7A2F] text-white text-xs font-bold transition-colors"
+          >
+            <span>
+              {isEn ? "Discuss a Similar Project" : "Diskusikan Proyek Serupa"}
+            </span>
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<script define:vars={{ projects }}>
+  const filterBtns = document.querySelectorAll("[data-filter-btn]");
+  const projectCards = document.querySelectorAll("[data-project-card]");
+
+  const activeClasses = ["bg-[#141418]", "text-white", "shadow-xs"];
+  const inactiveClasses = [
+    "text-[#5A5965]",
+    "hover:text-[#141418]",
+    "hover:bg-[#F7F4EC]",
+  ];
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-filter-btn");
+
+      filterBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.setAttribute("aria-selected", String(isSelected));
+        b.classList.remove(...(isSelected ? inactiveClasses : activeClasses));
+        b.classList.add(...(isSelected ? activeClasses : inactiveClasses));
+      });
+
+      projectCards.forEach((card) => {
+        const cardKey = card.getAttribute("data-project-card");
+        if (target === "all" || cardKey === target) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
+  });
+
+  const modal = document.getElementById("case-study-modal");
+  const closeBtn = document.getElementById("close-modal-btn");
+  const modalCta = document.getElementById("modal-cta-link");
+  const modalBrand = document.getElementById("modal-brand");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalFokus = document.getElementById("modal-fokus");
+  const modalEksekusi = document.getElementById("modal-eksekusi");
+  const modalDeliverables = document.getElementById("modal-deliverables");
+
+  function closeModal() {
+    modal?.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-open-modal");
+      const project = projects.find((p) => p.id === id);
+      if (!project || !modal) return;
+
+      if (modalBrand)
+        modalBrand.textContent = `${project.brand} · ${project.discipline}`;
+      if (modalTitle) modalTitle.textContent = project.title;
+      if (modalDesc) modalDesc.textContent = project.description;
+      if (modalFokus) modalFokus.textContent = project.strategy.fokus;
+      if (modalEksekusi) modalEksekusi.textContent = project.strategy.eksekusi;
+      if (modalDeliverables) {
+        modalDeliverables.innerHTML = project.deliverables
+          .map(
+            (d) =>
+              `<span class="px-2.5 py-1 rounded-full bg-[#F7F4EC] border border-[#141418]/10 font-mono-studio text-[10px] font-semibold text-[#141418]">${d}</span>`,
+          )
+          .join("");
+      }
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  modalCta?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+</script>
