@@ -1,127 +1,193 @@
 ---
-import { GraduationCap, Wrench, Award, Briefcase } from 'lucide-astro';
+import { CalendarDays, Megaphone, Search, Sparkles } from "lucide-astro";
+import { getLang } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const isEn = lang === "en";
+
+const pillars = [
+  {
+    num: "01",
+    icon: Search,
+    name: "SEO & Copywriting",
+    tag: "Organic Growth",
+    iconBg: "bg-[#EEF3FF] text-[#2653D4] border-[#2653D4]/20",
+    badgeClass: "bg-[#EEF3FF] text-[#2653D4] border-[#2653D4]/25",
+    detail: isEn
+      ? "Conducting keyword research, writing SEO articles, optimizing website content structure, and crafting informative, engaging promotional copy."
+      : "Melakukan riset kata kunci, menulis artikel SEO, mengoptimalkan struktur konten website, serta menyusun copywriting yang informatif dan menarik untuk kebutuhan promosi.",
+  },
+  {
+    num: "02",
+    icon: Megaphone,
+    name: "Social Media & Digital Advertising",
+    tag: "Audience & Paid",
+    iconBg: "bg-[#FFF0E6] text-[#FF7A2F] border-[#FF7A2F]/25",
+    badgeClass: "bg-[#FFF0E6] text-[#C2410C] border-[#FF7A2F]/30",
+    detail: isEn
+      ? "Managing social media content, planning promotional materials, and supporting the execution and evaluation of digital campaigns on Instagram and TikTok."
+      : "Mengelola konten media sosial, merencanakan materi promosi, serta mendukung pelaksanaan dan evaluasi kampanye digital melalui Instagram dan TikTok.",
+  },
+  {
+    num: "03",
+    icon: CalendarDays,
+    name: "Content Strategy & Planning",
+    tag: "Planning",
+    iconBg: "bg-[#F3F0FF] text-[#6D28D9] border-[#6D28D9]/20",
+    badgeClass: "bg-[#F3F0FF] text-[#6D28D9] border-[#6D28D9]/25",
+    detail: isEn
+      ? "Developing content ideas and pillars, building publishing calendars, and maintaining consistent brand messaging and identity across platforms."
+      : "Mengembangkan ide dan pilar konten, menyusun kalender publikasi, serta memastikan konsistensi pesan dan identitas brand di berbagai platform.",
+  },
+  {
+    num: "04",
+    icon: Sparkles,
+    name: "Event & Brand Activation",
+    tag: "Field & FMCG",
+    iconBg: "bg-[#EEF5EE] text-[#16A34A] border-[#16A34A]/20",
+    badgeClass: "bg-[#EEF5EE] text-[#15803D] border-[#16A34A]/25",
+    detail: isEn
+      ? "Supporting promotional events, booth management, visual merchandising, and coordinating on-ground marketing activities."
+      : "Mendukung pelaksanaan kegiatan promosi, pengelolaan booth, visual merchandising, serta koordinasi aktivitas pemasaran secara langsung di lapangan.",
+  },
+];
 
 const tools = [
-  { name: 'Google Analytics', role: 'Traffic & Metrics', abbr: 'GA' },
-  { name: 'Canva', role: 'Visual Design', abbr: 'Cv' },
-  { name: 'Meta Business', role: 'Ads & Insights', abbr: 'MB' },
-  { name: 'WordPress', role: 'CMS & SEO', abbr: 'WP' },
-  { name: 'Google Trends', role: 'Keyword Research', abbr: 'GT' },
-  { name: 'CapCut', role: 'Short Video', abbr: 'CC' },
-];
-
-const competencies = [
-  { name: 'SEO Article & Copywriting', level: 'Mahir' },
-  { name: 'Social Media Content & Ads', level: 'Mahir' },
-  { name: 'Content Strategy & Calendar', level: 'Tinggi' },
-  { name: 'Event & Brand Activation', level: 'Mahir' },
-];
-
-const niches = [
-  'Beauty & Personal Care',
-  'F&B & Culinary',
-  'Technology & Digital Media',
-  'Lifestyle & Education',
+  {
+    abbr: "GA",
+    name: "Google Analytics",
+    domain: isEn ? "Website traffic & performance" : "Analisis trafik & performa website",
+    badge: "bg-[#FFF0E6] text-[#C2410C] border-[#FF7A2F]/25",
+  },
+  {
+    abbr: "Cv",
+    name: "Canva",
+    domain: isEn ? "Visual design & content" : "Desain & produksi konten visual",
+    badge: "bg-[#EEF3FF] text-[#2653D4] border-[#2653D4]/25",
+  },
+  {
+    abbr: "MB",
+    name: "Meta Business Suite",
+    domain: isEn ? "Social media & ads" : "Pengelolaan media sosial & iklan",
+    badge: "bg-[#F3F0FF] text-[#6D28D9] border-[#6D28D9]/25",
+  },
+  {
+    abbr: "WP",
+    name: "WordPress",
+    domain: isEn ? "Website & publishing" : "Pengelolaan & publikasi website",
+    badge: "bg-[#EEF5EE] text-[#15803D] border-[#16A34A]/25",
+  },
+  {
+    abbr: "GT",
+    name: "Google Trends",
+    domain: isEn ? "Trend & keyword research" : "Riset tren & kata kunci",
+    badge: "bg-[#EEF3FF] text-[#2653D4] border-[#2653D4]/25",
+  },
+  {
+    abbr: "CC",
+    name: "CapCut",
+    domain: isEn ? "Video & short-form editing" : "Editing video & konten pendek",
+    badge: "bg-[#FFF0E6] text-[#C2410C] border-[#FF7A2F]/25",
+  },
 ];
 ---
 
-<section id="pendidikan" class="min-h-screen flex items-center py-16 sm:py-20 bg-slate-50/70 border-y border-slate-100">
-  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mb-8">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-600 mb-2">
-        Pendidikan &amp; Keahlian
+<section
+  id="keahlian"
+  class="py-20 sm:py-28 gallery-grid border-b border-[#141418]/10 relative overflow-hidden"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <!-- Section Heading -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+      <div>
+        <span class="font-mono-studio text-[11px] font-bold uppercase tracking-[0.2em] text-[#2653D4]">
+          {isEn ? "03 · Skills & Toolkit" : "03 · Skills & Tools"}
+        </span>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141418] leading-[1.05]">
+          {isEn ? "my skills" : "keahlian"}{" "}
+          <span class="font-editorial italic font-normal text-[#2653D4]">
+            &amp;
+          </span>{" "}
+          {isEn ? "toolkit" : "perangkat"}
+          <span class="text-[#FF7A2F]">.</span>
+        </h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#5A5965] leading-relaxed max-w-md">
+        {isEn
+          ? "Combining creativity, audience understanding, and execution capabilities to support brand marketing and communication needs."
+          : "Menggabungkan kreativitas, pemahaman audiens, dan kemampuan eksekusi untuk mendukung kebutuhan pemasaran dan komunikasi brand."}
       </p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Fondasi Akademik &amp; <span class="font-editorial italic font-normal text-sky-600">Kompetensi</span>
-      </h2>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-      <!-- Pendidikan Formal -->
-      <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
+    <!-- Skill Pillars -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 reveal">
+      {pillars.map((item) => {
+        const Icon = item.icon;
+        return (
+          <article class="editorial-card rounded-[1.75rem] p-6 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span
+                  class={`px-2.5 py-1 rounded-full border font-mono-studio text-[10px] font-bold uppercase tracking-wider ${item.badgeClass}`}
+                >
+                  {item.tag}
+                </span>
+                <span
+                  class={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${item.iconBg}`}
+                >
+                  <Icon class="w-4 h-4" />
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-extrabold text-[#141418] leading-snug">
+                {item.name}
+              </h3>
+              <p class="mt-2.5 text-xs sm:text-sm text-[#5A5965] leading-relaxed">
+                {item.detail}
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Tools & Platforms -->
+    <div class="rounded-[2rem] bg-[#F7F4EC] border border-[#141418]/10 p-6 sm:p-8 reveal reveal-delay-100">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold tracking-wide uppercase mb-4">
-            <GraduationCap class="w-3.5 h-3.5" />
-            Pendidikan Formal
-          </span>
-          <p class="text-xs font-medium text-sky-600 mb-1">Sarjana (S1) • 2019 - 2023</p>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-            Komunikasi dan Penyiaran Islam
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418]">
+            {isEn ? "Tools & Platforms" : "Tools & Platforms"}
           </h3>
-          <p class="text-sm text-slate-500 mt-2">
-            UIN Syekh Wasil Kediri
+          <p class="text-xs sm:text-sm text-[#5A5965]">
+            {isEn
+              ? "The stack used for performance analytics, visual content production, and SEO publishing."
+              : "Stack yang digunakan untuk analisis performa, produksi konten visual, hingga publikasi SEO."}
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>Fokus: Komunikasi Massa &amp; Media</span>
-        </div>
+        <span class="px-3 py-1 rounded-full bg-white border border-[#141418]/10 font-mono-studio text-[10px] font-bold uppercase text-[#141418]">
+          06 Core Tools
+        </span>
       </div>
 
-      <!-- Tools & Software Skills -->
-      <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
-        <div class="flex items-center gap-2 mb-1">
-          <Wrench class="w-4 h-4 text-sky-500" />
-          <h3 class="text-base font-bold text-slate-900">Tools &amp; Software Skills</h3>
-        </div>
-        <p class="text-xs text-slate-500 mb-5">
-          Perangkat yang digunakan sehari-hari untuk riset, produksi konten, dan analisis performa.
-        </p>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {
-            tools.map((tool) => (
-              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50/80 border border-slate-100 hover:border-sky-200 transition-colors">
-                <div class="w-9 h-9 rounded-lg bg-sky-500 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                  {tool.abbr}
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-semibold text-slate-900 truncate">{tool.name}</p>
-                  <p class="text-[11px] text-slate-500 truncate">{tool.role}</p>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Keahlian & Kompetensi -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
-        <div class="flex items-center gap-2 mb-4">
-          <Award class="w-4 h-4 text-sky-500" />
-          <h3 class="text-base font-bold text-slate-900">Keahlian &amp; Kompetensi</h3>
-        </div>
-        <ul class="space-y-2.5">
-          {
-            competencies.map((item) => (
-              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm">
-                <span class="font-medium text-slate-700">{item.name}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-600 font-semibold text-[11px]">
-                  {item.level}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Keahlian & Industri Niche -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs">
-        <div class="flex items-center gap-2 mb-4">
-          <Briefcase class="w-4 h-4 text-sky-500" />
-          <h3 class="text-base font-bold text-slate-900">Keahlian &amp; Industri Niche</h3>
-        </div>
-        <ul class="space-y-2.5">
-          {
-            niches.map((niche) => (
-              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm font-medium text-slate-700">
-                <span>{niche}</span>
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-              </li>
-            ))
-          }
-        </ul>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {tools.map((tool) => (
+          <div class="group flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#141418]/10 hover:border-[#2653D4]/40 transition-all hover:-translate-y-0.5 shadow-2xs">
+            <span
+              class={`w-10 h-10 rounded-xl border flex items-center justify-center font-editorial italic font-bold text-lg shrink-0 transition-transform duration-300 group-hover:scale-105 ${tool.badge}`}
+            >
+              {tool.abbr}
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-[#141418] truncate">
+                {tool.name}
+              </p>
+              <p class="font-mono-studio text-[10px] text-[#5A5965] truncate">
+                {tool.domain}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>

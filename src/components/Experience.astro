@@ -1,104 +1,336 @@
 ---
-import { CheckCircle2, Trophy } from 'lucide-astro';
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  Clapperboard,
+  FileText,
+  Globe,
+  GraduationCap,
+  Instagram,
+  Layers,
+  Linkedin,
+  MapPin,
+  Megaphone,
+  Mic,
+  PenTool,
+  Search,
+  Share2,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
+  Video,
+} from "lucide-astro";
+import { getLang } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const isEn = lang === "en";
 
 const experiences = [
   {
-    company: 'PT. Paragon Technology',
-    role: 'DC Marketing & Event',
-    period: '2023 - Sekarang',
-    badge: 'Best Achievement 2026 – PT. Paragon DC Kediri',
-    summary:
-      'Merancang dan mengeksekusi aktivitas promosi serta event untuk berbagai brand kecantikan seperti Wardah, Emina, Make Over, dan Kahf di area distribusi.',
-    points: [
-      'Mengelola aktivasi brand & visual merchandising di toko serta event.',
-      'Berkoordinasi dengan tim sales dan promotor untuk mencapai target penjualan.',
-      'Menyusun laporan evaluasi kampanye dan efektivitas promosi.',
+    index: "01",
+    monogram: "P",
+    monogramBg: "bg-[#67755A] text-white",
+    logo: "/images/icons/paragoncorp.png",
+    company: "ParagonCorp",
+    role: "X Fluencer (Wardah) · Full-Time",
+    period: isEn ? "July 2025 — Present" : "Juli 2025 — Sekarang",
+    periodClass: "bg-[#EEF5EE] text-[#15803D] border-[#16A34A]/25",
+    badge: "Best Achievement 2026 – PT Paragon DC Kediri",
+    brands: [
+      { label: "Public Speaking", icon: Mic },
+      { label: "Product Marketing", icon: Megaphone },
+      { label: "Event Management", icon: Calendar },
+      { label: "Brand Representation", icon: Sparkles },
     ],
-    footerLabel: 'Beauty & Retail',
+    summary: isEn
+      ? "Representing Wardah through promotional activities, public speaking, and event activations. Involved in introducing products and building positive consumer engagement across marketing initiatives."
+      : "Merepresentasikan brand Wardah melalui kegiatan promosi, public speaking, dan aktivasi event. Terlibat dalam memperkenalkan produk serta membangun interaksi positif dengan konsumen melalui berbagai kegiatan pemasaran.",
   },
   {
-    company: 'Indoweb.id',
-    role: 'Content Writer & SEO Specialist',
-    period: '2022 - 2023',
+    index: "02",
+    monogram: "I",
+    monogramBg: "bg-[#2653D4] text-white",
+    logo: "/images/icons/indowebid.png",
+    company: "Indoweb.id",
+    role: "Content Creator · Full-Time",
+    period: isEn ? "December 2023 — August 2025" : "Desember 2023 — Agustus 2025",
+    periodClass: "bg-[#EEF3FF] text-[#2653D4] border-[#2653D4]/25",
     badge: null,
-    summary:
-      'Bertanggung jawab atas produksi artikel SEO-friendly untuk berbagai topik teknologi, bisnis, dan gaya hidup guna meningkatkan trafik organik.',
-    points: [
-      'Menulis 100+ artikel SEO dengan riset keyword terstruktur.',
-      'Mengoptimalkan struktur heading, meta description, dan internal link.',
-      'Meningkatkan visibilitas artikel di halaman pertama pencarian Google.',
+    brands: [
+      { label: "Content Strategy", icon: Target },
+      { label: "Copywriting", icon: PenTool },
+      { label: "Social Media Management", icon: Share2 },
+      { label: "SEO Writing", icon: Globe },
+      { label: "Content Quality Control", icon: CheckCircle2 },
     ],
-    footerLabel: 'Digital Media',
+    summary: isEn
+      ? "Managed content production and distribution for company branding and marketing needs. Responsible for developing content ideas, writing website articles, creating promotional materials, and ensuring design and content quality prior to multi-platform publishing."
+      : "Mengelola produksi dan distribusi konten untuk kebutuhan branding dan pemasaran perusahaan. Bertanggung jawab dalam mengembangkan ide konten, menulis artikel website, membuat materi promosi, serta memastikan kualitas desain dan konten sebelum dipublikasikan di berbagai platform.",
   },
   {
-    company: 'Sendok',
-    role: 'Admin & Social Media',
-    period: '2021 - 2022',
+    index: "03",
+    monogram: "S",
+    monogramBg: "bg-[#FF7A2F] text-white",
+    logo: null,
+    company: "Toko Baju Scndols",
+    role: "Content Producer · Part-Time",
+    period: isEn ? "October 2021 — May 2023" : "Oktober 2021 — Mei 2023",
+    periodClass: "bg-[#FFF0E6] text-[#C2410C] border-[#FF7A2F]/30",
     badge: null,
-    summary:
-      'Mengelola operasional media sosial dan komunikasi pelanggan untuk meningkatkan engagement serta mendukung konversi penjualan harian.',
-    points: [
-      'Menyusun content calendar harian untuk Instagram dan TikTok.',
-      'Membuat copywriting promosi yang menarik dan responsif.',
-      'Mengelola interaksi pelanggan dan pelaporan performa mingguan.',
+    brands: [
+      { label: "Social Media Management", icon: Instagram },
+      { label: "Video Production", icon: Video },
+      { label: "Scriptwriting", icon: FileText },
+      { label: "Customer Relations", icon: Users },
     ],
-    footerLabel: 'F&B & Culinary',
+    summary: isEn
+      ? "Managed Instagram content and marketing communications to grow brand awareness and support sales. Handled customer relations, tracked trends, produced product content, and wrote promotional video scripts."
+      : "Mengelola konten dan komunikasi pemasaran melalui Instagram untuk meningkatkan brand awareness dan mendukung penjualan. Turut menangani layanan pelanggan, mengikuti tren, memproduksi konten produk, serta menyusun naskah video promosi.",
+  },
+  {
+    index: "04",
+    monogram: "D",
+    monogramBg: "bg-[#16A34A] text-white",
+    logo: "/images/icons/disbudpora.png",
+    company: isEn
+      ? "Department of Culture, Youth, Sports & Tourism"
+      : "Dinas Kebudayaan, Kepemudaan dan Olahraga serta Pariwisata",
+    role: "Internship",
+    period: "September 2022 — November 2022",
+    periodClass: "bg-[#EEF5EE] text-[#15803D] border-[#16A34A]/25",
+    badge: null,
+    brands: [
+      { label: "Event Promotion", icon: Calendar },
+      { label: "City Branding", icon: MapPin },
+      { label: "Event Management", icon: Users },
+      { label: "Marketing Strategy", icon: Megaphone },
+    ],
+    summary: isEn
+      ? "Involved in preparing and executing cultural festivals and art exhibitions. Assisted in developing youth programs engaging over 100 participants, and supported tourism destination promotion and city branding."
+      : "Terlibat dalam persiapan dan pelaksanaan festival budaya serta pameran seni. Turut membantu pengembangan program kepemudaan yang melibatkan lebih dari 100 peserta, serta mendukung kegiatan promosi dan city branding destinasi pariwisata.",
+  },
+  {
+    index: "05",
+    monogram: "K",
+    monogramBg: "bg-[#141418] text-white",
+    logo: "/images/icons/kakamedia.png",
+    company: "KAKA.media",
+    role: "Program Director",
+    period: "2021 — 2022",
+    periodClass: "bg-[#F7F4EC] text-[#141418] border-[#141418]/20",
+    badge: null,
+    brands: [
+      { label: "Project Management", icon: Layers },
+      { label: "Team Coordination", icon: Users },
+      { label: "SEO Copywriting", icon: Search },
+      { label: "Scriptwriting", icon: Clapperboard },
+    ],
+    summary: isEn
+      ? "Responsible for broadcast program planning and media production management. Coordinated teams, clients, and external partners while ensuring end-to-end production ran on schedule from filming to final delivery."
+      : "Bertanggung jawab dalam perencanaan program siaran dan pengelolaan produksi media. Mengkoordinasikan tim, klien, dan pihak eksternal, sekaligus memastikan seluruh proses produksi berjalan sesuai rencana, mulai dari pengambilan gambar hingga hasil akhir.",
   },
 ];
 ---
 
-<section id="pengalaman" class="min-h-screen flex items-center py-16 sm:py-20 bg-white">
-  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mb-10">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-600 mb-2">
-        Pengalaman Kerja
-      </p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        Rekam Jejak <span class="font-editorial italic font-normal text-sky-600">Profesional</span>
-      </h2>
-      <p class="mt-2 text-sm text-slate-600 max-w-2xl">
-        Perjalanan karier dalam penulisan konten SEO, manajemen media sosial, hingga aktivasi pemasaran lapangan.
-      </p>
+<!-- Experience, Education & Accolades -->
+<section
+  id="pengalaman"
+  class="py-20 sm:py-28 paper-grain border-b border-[#141418]/10 relative overflow-hidden"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <!-- Section Label -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-10 reveal">
+      <span class="font-mono-studio text-[11px] font-bold uppercase tracking-[0.2em] text-[#2653D4]">
+        {isEn
+          ? "02 · Professional Experience"
+          : "02 · Pengalaman Profesional"}
+      </span>
+      <span class="font-mono-studio text-xs uppercase tracking-widest text-[#5A5965]">
+        {isEn ? "2019 — Present" : "2019 — Sekarang"}
+      </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {
-        experiences.map((exp) => (
-          <article class="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-sky-200 transition-all">
-            <div>
-              <div class="mb-4">
-                <h3 class="text-lg font-bold text-slate-900">{exp.company}</h3>
-                <p class="text-sm font-semibold text-sky-600 mt-0.5">{exp.role}</p>
-                <p class="text-xs text-slate-400 mt-1">{exp.period}</p>
-                {exp.badge && (
-                  <span class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-semibold">
-                    <Trophy class="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                    <span>{exp.badge}</span>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Experience -->
+      <div class="lg:col-span-7 reveal">
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141418] mb-6">
+          {isEn ? "experience" : "pengalaman"}
+          <span class="text-[#FF7A2F]">.</span>
+        </h2>
+
+        <div class="editorial-card rounded-[2rem] p-6 sm:p-8 relative">
+          <div class="relative pl-12 sm:pl-14 space-y-8">
+            <!-- Timeline Line -->
+            <div
+              aria-hidden="true"
+              class="absolute left-[19px] sm:left-[23px] top-4 bottom-4 w-[2px] bg-[#141418]/10 rounded-full"
+            ></div>
+
+            {experiences.map((exp) => (
+              <article class="relative group">
+                <!-- Company Logo -->
+                <span
+                  aria-hidden="true"
+                  class={`absolute -left-12 sm:-left-14 top-0.5 w-10 h-10 sm:w-12 sm:h-12 rounded-2xl overflow-hidden font-display font-extrabold text-lg flex items-center justify-center shadow-[0_2px_10px_-3px_rgba(20,20,24,0.08)] ring-2 ring-white border border-[#141418]/8 transition-transform duration-300 group-hover:scale-105 ${exp.monogramBg}`}
+                >
+                  <span>{exp.monogram}</span>
+                  {exp.logo && (
+                    <img
+                      src={exp.logo}
+                      alt={`Logo ${exp.company}`}
+                      loading="lazy"
+                      class="absolute inset-0 w-full h-full object-cover bg-white"
+                      onerror="this.style.display='none'"
+                    />
+                  )}
+                </span>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418]">
+                    {exp.company}
+                  </h3>
+                  <span
+                    class={`px-3 py-1 rounded-full border font-mono-studio text-[10px] font-bold ${exp.periodClass}`}
+                  >
+                    {exp.period}
                   </span>
-                )}
+                </div>
+
+                <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5A5965] mb-3">
+                  <Briefcase class="w-3.5 h-3.5 text-[#2653D4]" />
+                  <span>{exp.role}</span>
+                </p>
+
+                <p class="text-sm text-[#5A5965] leading-relaxed">
+                  {exp.summary}
+                </p>
+
+                <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                  {exp.brands.map((brand) => {
+                    const BrandIcon = brand.icon;
+                    return (
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F4EC] border border-[#141418]/10 text-[11px] font-semibold text-[#141418]">
+                        <BrandIcon class="w-3.5 h-3.5 text-[#2653D4] shrink-0" />
+                        <span>{brand.label}</span>
+                      </span>
+                    );
+                  })}
+
+                  {exp.badge && (
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0E6] border border-[#FF7A2F]/35 text-[11px] font-bold text-[#C2410C]">
+                      <Award class="w-3.5 h-3.5 text-[#FF7A2F]" />
+                      <span>{exp.badge}</span>
+                    </span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Accolades -->
+      <div class="lg:col-span-5 flex flex-col gap-8 reveal reveal-delay-100">
+        <!-- Education -->
+        <div>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141418] mb-6">
+            {isEn ? "education" : "pendidikan"}
+            <span class="text-[#2653D4]">.</span>
+          </h2>
+
+          <div class="editorial-card rounded-[2rem] p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#141418]/10 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-[#EEF3FF] border border-[#2653D4]/20 text-[#2653D4] flex items-center justify-center shrink-0">
+                  <GraduationCap class="w-5 h-5" />
+                </span>
+                <div>
+                  <p class="font-mono-studio text-[10px] font-bold uppercase tracking-wider text-[#2653D4]">
+                    {isEn ? "Bachelor's Degree (S1)" : "Sarjana (S1)"}
+                  </p>
+                  <p class="text-xs font-bold text-[#141418]">2019 — 2023</p>
+                </div>
               </div>
-
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                {exp.summary}
-              </p>
-
-              <ul class="space-y-2.5">
-                {exp.points.map((point) => (
-                  <li class="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
-                    <CheckCircle2 class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slate-400">{exp.footerLabel}</span>
-              <span class="font-semibold text-sky-600">Verified Role</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418] leading-snug">
+              {isEn
+                ? "Islamic Communication & Broadcasting"
+                : "Komunikasi dan Penyiaran Islam"}
+            </h3>
+            <p class="mt-1.5 text-sm font-bold text-[#2653D4]">
+              UIN Syekh Wasil Kediri
+            </p>
+            <p class="mt-3 text-xs sm:text-sm text-[#5A5965] leading-relaxed">
+              {isEn
+                ? "Studied mass communication, digital media, public rhetoric, and effective messaging techniques for diverse audience characteristics."
+                : "Mempelajari komunikasi massa, media digital, retorika publik, serta teknik penyampaian pesan yang efektif untuk berbagai karakteristik audiens."}
+            </p>
+          </div>
+        </div>
+
+        <!-- Accolades -->
+        <div>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#141418] mb-5">
+            {isEn ? "accolades" : "penghargaan"}
+            <span class="text-[#16A34A]">.</span>
+          </h2>
+
+          <div class="relative rounded-[2rem] p-6 sm:p-7 bg-white border-2 border-[#141418]/12 shadow-sm overflow-hidden">
+            <!-- Badge -->
+            <div class="inline-block -rotate-2 px-3 py-1 rounded-lg bg-[#EEF3FF] border border-[#2653D4]/25 font-editorial italic text-base text-[#2653D4] mb-4">
+              {isEn
+                ? "Achievement highlight & active profile ✨"
+                : "Sorotan pencapaian & profil aktif ✨"}
             </div>
-          </article>
-        ))
-      }
+
+            <div class="p-4 rounded-2xl bg-[#F7F4EC] border border-[#141418]/10 mb-4 flex items-start gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#FF7A2F] text-white flex items-center justify-center shrink-0">
+                <Award class="w-5 h-5" />
+              </span>
+              <div>
+                <p class="font-display text-base font-extrabold text-[#141418]">
+                  Best Achievement 2026
+                </p>
+                <p class="text-xs text-[#5A5965] mt-0.5">
+                  PT Paragon Technology &amp; Innovation — Distribution Center Kediri
+                </p>
+                <p class="text-[11px] text-[#5A5965] mt-1.5 leading-relaxed">
+                  {isEn
+                    ? "Awarded for achievements and contributions in executing brand and marketing activities."
+                    : "Penghargaan atas pencapaian dan kontribusi dalam pelaksanaan aktivitas brand dan pemasaran."}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://www.linkedin.com/in/faradila-virginia-agatha"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#0A66C2] hover:bg-[#084e96] text-white transition-all duration-200"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                  <Linkedin class="w-4 h-4" />
+                </span>
+                <div class="min-w-0">
+                  <p class="font-mono-studio text-[10px] uppercase tracking-wider text-white/80">
+                    {isEn ? "Connect on LinkedIn" : "Terhubung di LinkedIn"}
+                  </p>
+                  <p class="text-xs sm:text-sm font-bold truncate">
+                    faradila-virginia-agatha
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
