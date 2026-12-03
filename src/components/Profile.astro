@@ -1,59 +1,198 @@
 ---
 import { Quote } from 'lucide-astro';
+import { getLang } from '../i18n/utils';
 
-const tags = ['Content Strategy', 'SEO & Copywriting', 'Social Media Growth', 'Brand Activation'];
+const lang = getLang(Astro.currentLocale);
+const isEn = lang === 'en';
+
+const tocItems = isEn
+  ? [
+      { num: '01', title: 'About & Principles', href: '#profil' },
+      { num: '02', title: 'Career & Education', href: '#pengalaman' },
+      { num: '03', title: 'Skills & Toolkit', href: '#keahlian' },
+      { num: '04', title: 'Case Studies & Impact', href: '#portofolio' },
+    ]
+  : [
+      { num: '01', title: 'Tentang & Prinsip', href: '#profil' },
+      { num: '02', title: 'Karier & Pendidikan', href: '#pengalaman' },
+      { num: '03', title: 'Keahlian & Perangkat', href: '#keahlian' },
+      { num: '04', title: 'Studi Kasus & Dampak', href: '#portofolio' },
+    ];
 ---
 
-<section id="profil" class="min-h-screen flex items-center py-20 bg-white">
-  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-7">
-        <p class="text-xs font-bold tracking-widest uppercase text-sky-600 mb-3">
-          Profil
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-          Strategi konten yang <span class="font-editorial italic font-normal text-sky-600">terukur</span> dan relevan dengan audiens.
-        </h2>
+<!-- Table of Content -->
+<div class="bg-[#F7F4EC] border-b border-[#141418]/10 py-14 sm:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="flex flex-col items-center text-center">
+      <!-- Heading -->
+      <div class="relative inline-flex items-center justify-center px-10 py-3 mb-10">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 72"
+          class="absolute inset-0 w-full h-full text-[#2653D4]"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <ellipse cx="160" cy="36" rx="156" ry="30" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+        <span class="relative font-editorial italic text-3xl sm:text-4xl text-[#2653D4] tracking-tight">
+          {isEn ? 'table of content' : 'daftar isi'}
+        </span>
+      </div>
 
-        <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-          <p>
-            Saya adalah seorang <strong class="font-semibold text-slate-900">Content Strategist &amp; Digital Marketing</strong> yang berfokus pada pengembangan konten kreatif, penulisan artikel SEO, serta pengelolaan kampanye media sosial untuk mendorong pertumbuhan bisnis secara organik maupun berbayar.
-          </p>
-          <p>
-            Dengan latar belakang komunikasi dan pengalaman langsung di industri kecantikan (FMCG), teknologi, serta media digital, saya terbiasa menerjemahkan kebutuhan audiens menjadi strategi komunikasi yang berdampak pada brand awareness dan konversi.
-          </p>
-        </div>
-
-        <blockquote class="mt-6 p-5 rounded-2xl bg-slate-50 border-l-4 border-sky-500 text-xs sm:text-sm text-slate-700 italic flex items-start gap-3">
-          <Quote class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
-          <span>
-            &ldquo;Konten yang baik bukan hanya menarik secara visual, tetapi mampu menjawab kebutuhan audiens dan menghasilkan dampak bisnis yang nyata.&rdquo;
-          </span>
-        </blockquote>
-
-        <div class="mt-7 flex flex-wrap gap-2">
-          {
-            tags.map((tag) => (
-              <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-sky-700 text-xs font-semibold">
-                {tag}
+      <!-- TOC Grid -->
+      <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
+        {
+          tocItems.map((item, idx) => (
+            <a
+              href={item.href}
+              class="group relative flex flex-col items-center justify-center p-5 rounded-2xl bg-white/80 hover:bg-white border border-[#141418]/8 hover:border-[#2653D4]/35 transition-all duration-300 hover:-translate-y-1 shadow-xs"
+            >
+              {idx < tocItems.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2 text-[#2653D4] text-sm z-10"
+                >
+                  ✦
+                </span>
+              )}
+              <span class="font-editorial text-2xl sm:text-3xl text-[#2653D4] leading-none">
+                {item.num}
               </span>
-            ))
-          }
+              <span class="mt-2 text-xs sm:text-sm font-bold text-[#141418] group-hover:text-[#2653D4] transition-colors">
+                {item.title}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="profil" class="py-20 sm:py-28 gallery-grid border-b border-[#141418]/10 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <!-- Section Heading -->
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <span class="font-mono-studio text-[11px] font-bold uppercase tracking-[0.2em] text-[#2653D4]">
+          {isEn ? '01 · About Me' : '01 · Tentang Saya'}
+        </span>
+        <h2 class="mt-2 font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-[#141418] leading-none">
+          {isEn ? 'about' : 'tentang'}<span class="text-[#FF7A2F]">.</span>
+        </h2>
+      </div>
+      <p class="font-mono-studio text-xs uppercase tracking-widest text-[#5A5965]">
+        Faradila Virginia Agatha
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- About Narrative -->
+      <div class="lg:col-span-7 editorial-card rounded-[2rem] p-7 sm:p-10 flex flex-col justify-between reveal">
+        <div>
+          <h3 class="font-display text-2xl sm:text-4xl font-extrabold leading-[1.12] tracking-tight text-[#141418]">
+            {isEn ? (
+              <>
+                Connecting ideas, creativity, and strategy to create{' '}
+                <span class="font-editorial italic font-normal text-[1.12em] text-[#2653D4]">
+                  meaningful communication
+                </span>
+                .
+              </>
+            ) : (
+              <>
+                Menghubungkan ide, kreativitas, dan strategi untuk menciptakan{' '}
+                <span class="font-editorial italic font-normal text-[1.12em] text-[#2653D4]">
+                  komunikasi yang bermakna
+                </span>
+                .
+              </>
+            )}
+          </h3>
+
+          <div class="mt-6 space-y-4 text-sm sm:text-[15px] text-[#5A5965] leading-[1.8]">
+            {isEn ? (
+              <>
+                <p>
+                  I have experience in{' '}
+                  <strong class="font-bold text-[#141418] marker-tangerine">
+                    content marketing, digital marketing, and brand management
+                  </strong>
+                  —ranging from SEO article writing and social media content development to
+                  executing on-ground promotional activities.
+                </p>
+                <p>
+                  With a background in Islamic Communication and Broadcasting and hands-on
+                  experience in the{' '}
+                  <strong class="font-bold text-[#141418] marker-cobalt">
+                    beauty (FMCG), technology, and digital media industries
+                  </strong>
+                  , I understand audience needs and translate them into clear, relevant messaging.
+                </p>
+                <p>
+                  I believe great content is not only visually appealing, but also purposeful,
+                  communicates clearly, and delivers real value for both audiences and businesses.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Saya memiliki pengalaman di bidang{' '}
+                  <strong class="font-bold text-[#141418] marker-tangerine">
+                    content marketing, digital marketing, dan pengelolaan brand
+                  </strong>
+                  , mulai dari penulisan artikel SEO, pengembangan konten media sosial, hingga
+                  pelaksanaan kegiatan promosi secara langsung.
+                </p>
+                <p>
+                  Dengan latar belakang pendidikan Komunikasi dan Penyiaran Islam serta pengalaman di{' '}
+                  <strong class="font-bold text-[#141418] marker-cobalt">
+                    industri kecantikan (FMCG), teknologi, dan media digital
+                  </strong>
+                  , saya terbiasa memahami kebutuhan audiens dan menerjemahkannya menjadi pesan
+                  komunikasi yang tepat.
+                </p>
+                <p>
+                  Saya percaya bahwa konten yang baik bukan hanya menarik untuk dilihat, tetapi juga
+                  memiliki tujuan, menyampaikan pesan dengan jelas, dan memberikan manfaat bagi
+                  audiens maupun bisnis.
+                </p>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="relative w-72 sm:w-80 aspect-[4/5]">
-          <div class="absolute -inset-3 rounded-[2rem] border border-sky-200/80 bg-sky-50/50 -rotate-3"></div>
-          <div class="relative w-full h-full rounded-3xl overflow-hidden bg-slate-100 border-4 border-white shadow-2xl shadow-slate-900/10">
-            <img
-              src="/images/fara.png"
-              alt="Faradila Virginia Agatha — Digital Marketing & Content Strategist"
-              class="w-full h-full object-cover object-top"
-              loading="lazy"
-            />
+      <!-- Work Principle -->
+      <div class="lg:col-span-5 flex flex-col reveal reveal-delay-100">
+        <!-- Quote Card -->
+        <blockquote class="relative h-full flex flex-col justify-between rounded-[2rem] p-7 sm:p-8 overflow-hidden bg-[#141418] text-white shadow-[0_24px_54px_-18px_rgba(20,20,24,0.35)]">
+          <div
+            aria-hidden="true"
+            class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[#FF7A2F]/30 blur-2xl"
+          ></div>
+
+          <div class="relative z-10 flex items-center justify-between mb-5">
+            <span class="w-10 h-10 rounded-2xl bg-[#FF7A2F] text-white flex items-center justify-center">
+              <Quote class="w-4 h-4" />
+            </span>
+            <span class="font-mono-studio text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF9D66]">
+              {isEn ? 'Work Principle' : 'Prinsip Kerja'}
+            </span>
           </div>
-        </div>
+
+          <p class="relative z-10 font-editorial italic text-2xl sm:text-[27px] leading-[1.32] text-white">
+            {isEn
+              ? '“Every piece of content has a story and a purpose. My job is to ensure both are delivered in the right, engaging way that drives results.”'
+              : '“Setiap konten memiliki cerita dan tujuan. Tugas saya adalah memastikan keduanya tersampaikan dengan cara yang tepat, menarik, dan memberikan hasil.”'}
+          </p>
+
+          <footer class="relative z-10 mt-5 font-mono-studio text-[11px] uppercase tracking-wider text-white/65">
+            — Faradila Virginia Agatha
+          </footer>
+        </blockquote>
       </div>
     </div>
   </div>

@@ -1,59 +1,362 @@
 ---
-import { ArrowRight, Mail, ChevronDown } from 'lucide-astro';
+import {
+  ArrowUpRight,
+  Award,
+  Megaphone,
+  PenTool,
+  Search,
+  Sparkles,
+} from "lucide-astro";
+import { getLang } from "../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const isEn = lang === "en";
+
+const tickerItems = [
+  "SEO Strategy",
+  "Content Writing",
+  "Brand Activation",
+  "Social Media",
+  "Visual Merchandising",
+  "Copywriting",
+  "Digital Campaign",
+];
+
+const floatingPills = [
+  {
+    label: "SEO & Content",
+    icon: Search,
+    pos: "top-8 -left-4 sm:-left-10",
+    accent: "text-[#FF7A2F]",
+    anim: "animate-float-slow",
+  },
+  {
+    label: "Brand Strategy",
+    icon: Sparkles,
+    pos: "bottom-28 -left-3 sm:-left-12",
+    accent: "text-[#60A5FA]",
+    anim: "animate-float-alt",
+  },
+  {
+    label: "Social Media",
+    icon: Megaphone,
+    pos: "top-20 -right-3 sm:-right-10",
+    accent: "text-[#4ADE80]",
+    anim: "animate-float-alt",
+  },
+  {
+    label: "Copywriting",
+    icon: PenTool,
+    pos: "bottom-12 -right-3 sm:-right-8",
+    accent: "text-[#FBBF24]",
+    anim: "animate-float-slow",
+  },
+];
 ---
 
-<section id="beranda" class="hero-grid hero-glow relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center py-16 sm:py-20 border-b border-slate-100">
-  <div class="w-full max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-slate-700 text-xs font-medium mb-8">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span>Open to Work &amp; Strategic Collaboration</span>
+<section
+  id="beranda"
+  class="relative min-h-screen flex flex-col justify-between paper-grain overflow-hidden pt-24 sm:pt-28"
+>
+  <!-- Decorative Background -->
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 220 220"
+    class="pointer-events-none hidden lg:block absolute -top-12 -right-12 w-56 h-56 text-[#2653D4]/25"
+    fill="none"
+  >
+    <ellipse
+      cx="110"
+      cy="110"
+      rx="92"
+      ry="52"
+      stroke="currentColor"
+      stroke-width="1.2"
+      transform="rotate(-24 110 110)"
+    />
+  </svg>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 200 120"
+    class="pointer-events-none hidden lg:block absolute bottom-28 -left-14 w-48 h-28 text-[#2653D4]/25"
+    fill="none"
+  >
+    <ellipse
+      cx="100"
+      cy="60"
+      rx="86"
+      ry="42"
+      stroke="currentColor"
+      stroke-width="1.2"
+      transform="rotate(14 100 60)"
+    />
+  </svg>
+
+  <!-- Hero Content -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-10 lg:pb-12 relative z-10 flex-1 flex flex-col justify-center">
+    <!-- Header & Title -->
+    <div class="flex flex-col items-center text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#141418]/12 shadow-sm mb-5">
+        <span class="text-sm" aria-hidden="true">
+          👋
+        </span>
+        <span class="font-mono-studio text-[11px] font-semibold uppercase tracking-widest text-[#141418]">
+          {isEn ? "Hello!" : "Hai Semuanya!"}
+        </span>
       </div>
 
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.06]">
-        Faradila Virginia{' '}
-        <span class="font-editorial italic font-normal text-sky-600">Agatha</span>
-      </h1>
-
-      <p class="mt-5 text-sm sm:text-base font-semibold tracking-wide uppercase text-slate-500">
-        Digital Marketing <span class="text-sky-400 mx-1.5">•</span> Content Writer <span class="text-sky-400 mx-1.5">•</span> Creative Strategist
-      </p>
-
-      <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
-        Menghubungkan <span class="text-slate-900 font-medium">riset SEO</span>, <span class="text-slate-900 font-medium">storytelling kreatif</span>, dan <span class="text-slate-900 font-medium">aktivasi brand</span> untuk mendorong pertumbuhan organik, visibilitas, dan konversi bisnis.
-      </p>
-
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-        <a
-          href="#portofolio"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 transition-all"
+      <!-- Title -->
+      <div class="relative inline-block">
+        <!-- Sparkles -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="hidden sm:block absolute -top-3 -left-8 w-6 h-6 text-[#2653D4]"
+          fill="currentColor"
         >
-          Eksplorasi Portofolio
-          <ArrowRight class="w-4 h-4" />
-        </a>
-        <a
-          href="#kontak"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-sky-50 text-sky-700 text-sm font-semibold border border-sky-200 shadow-xs transition-all"
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="hidden sm:block absolute top-3 -right-7 w-4 h-4 text-[#FF7A2F]"
+          fill="currentColor"
         >
-          <Mail class="w-4 h-4 text-sky-500" />
-          Hubungi Saya
-        </a>
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+        </svg>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.03em] leading-[1.02] text-[#141418]">
+          {isEn ? "I'm" : "Saya"} <span class="text-[#FF7A2F]">Faradila</span>
+          <span class="font-editorial italic font-normal text-[#2653D4] text-[1.1em]">
+            ,
+          </span>
+          <br />
+          <span class="text-[0.82em] sm:text-[0.85em] font-bold tracking-[-0.02em]">
+            Brand &amp; Digital Marketing{" "}
+            <span class="relative inline-block">
+              <span class="font-editorial italic font-normal text-[#2653D4] text-[1.15em]">
+                Strategist.
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 220 16"
+                class="w-full h-3 -mt-1 text-[#FF7A2F]"
+                fill="none"
+              >
+                <path
+                  d="M4 11C58 4 156 3 216 10"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </span>
+        </h1>
       </div>
     </div>
 
-    <!-- Scroll Indicator -->
-    <div class="mt-32 flex justify-center">
-      <a
-        href="#profil"
-        aria-label="Scroll ke Profil"
-        class="group inline-flex flex-col items-center gap-2 text-xs font-medium text-slate-400 hover:text-sky-600 transition-colors"
-      >
-        <span>Scroll untuk eksplorasi</span>
-        <span class="w-6 h-10 rounded-full border-2 border-slate-300 group-hover:border-sky-400 flex items-start justify-center p-1.5 transition-colors">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-bounce"></span>
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <!-- Intro & CTA -->
+      <div class="lg:col-span-4 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div class="relative p-5 rounded-3xl bg-white/80 border border-[#141418]/10 shadow-sm max-w-sm">
+          <span
+            aria-hidden="true"
+            class="font-editorial text-5xl leading-none text-[#2653D4]/25 block -mb-3"
+          >
+            &ldquo;
+          </span>
+          <p class="text-sm sm:text-[15px] text-[#5A5965] leading-relaxed">
+            {isEn ? (
+              <>
+                Focused on{" "}
+                <strong class="font-semibold text-[#141418]">
+                  content development
+                </strong>
+                , <strong class="font-semibold text-[#141418]">SEO</strong>,{" "}
+                <strong class="font-semibold text-[#141418]">
+                  social media
+                </strong>
+                , and{" "}
+                <strong class="font-semibold text-[#141418]">
+                  brand activation
+                </strong>{" "}
+                to turn ideas into relevant, engaging communication strategies
+                that support business goals.
+              </>
+            ) : (
+              <>
+                Berfokus pada{" "}
+                <strong class="font-semibold text-[#141418]">
+                  pengembangan konten
+                </strong>
+                , <strong class="font-semibold text-[#141418]">SEO</strong>,{" "}
+                <strong class="font-semibold text-[#141418]">
+                  media sosial
+                </strong>
+                , dan{" "}
+                <strong class="font-semibold text-[#141418]">
+                  aktivasi brand
+                </strong>{" "}
+                untuk mengolah ide menjadi strategi komunikasi yang relevan,
+                menarik, dan mendukung tujuan bisnis.
+              </>
+            )}
+          </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <a
+            href="#portofolio"
+            class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF7A2F] hover:bg-[#e8651d] text-white text-xs sm:text-sm font-bold tracking-wide shadow-[0_12px_28px_-8px_rgba(255,122,47,0.55)] transition-all duration-300 hover:-translate-y-0.5"
+          >
+            <span>{isEn ? "View Works" : "Lihat Portfolio"}</span>
+            <ArrowUpRight class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+
+          <a
+            href="#kontak"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141418] hover:bg-[#2653D4] text-white text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 hover:-translate-y-0.5"
+          >
+            <span>{isEn ? "Contact Me" : "Hubungi Saya"}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Portrait -->
+      <div class="lg:col-span-4 order-1 lg:order-2 flex justify-center relative">
+        <div
+          id="hero-portrait-card"
+          class="relative w-[290px] sm:w-[330px] pt-4 flex justify-center transition-transform duration-300 ease-out"
+        >
+          <!-- Arch Backdrop -->
+          <div
+            aria-hidden="true"
+            class="absolute bottom-0 inset-x-3 h-[76%] rounded-t-full bg-gradient-to-b from-[#FF8C42] to-[#FF7A2F] shadow-[0_24px_60px_-20px_rgba(255,122,47,0.45)]"
+          ></div>
+
+          <!-- Orbital Ring -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 360 400"
+            class="pointer-events-none absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+1.5rem)] text-[#2653D4]/45"
+            fill="none"
+          >
+            <ellipse
+              cx="180"
+              cy="205"
+              rx="162"
+              ry="120"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-dasharray="5 5"
+              transform="rotate(-14 180 205)"
+            />
+          </svg>
+
+          <!-- Portrait Image -->
+          <figure class="relative z-10 w-[238px] sm:w-[266px] rounded-t-full rounded-b-[2rem] p-2 bg-white border-2 border-[#141418]/12 shadow-[0_24px_54px_-16px_rgba(20,20,24,0.22)]">
+            <div class="relative aspect-[4/4.85] rounded-t-full rounded-b-[1.5rem] overflow-hidden bg-[#EDF0F7]">
+              <img
+                src="/images/fara.png"
+                alt={
+                  isEn
+                    ? "Portrait of Faradila Virginia Agatha — Brand & Digital Marketing Strategist"
+                    : "Potret Faradila Virginia Agatha — Brand & Digital Marketing Strategist"
+                }
+                class="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-700 hover:scale-108"
+              />
+            </div>
+          </figure>
+
+          <!-- Skill Pills -->
+          {floatingPills.map((pill) => {
+            const Icon = pill.icon;
+            return (
+              <div
+                class={`hidden sm:inline-flex items-center gap-1.5 absolute z-20 px-3.5 py-1.5 rounded-full bg-[#141418] text-white text-[11px] font-bold tracking-tight sticker-shadow ${pill.pos} ${pill.anim}`}
+              >
+                <Icon class={`w-3.5 h-3.5 ${pill.accent}`} />
+                <span>{pill.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="lg:col-span-4 order-3 flex flex-col items-center lg:items-end text-center lg:text-right gap-4">
+        <!-- Experience Counter -->
+        <div class="p-5 sm:p-6 rounded-3xl bg-white border border-[#141418]/10 shadow-sm w-full max-w-[280px]">
+          <div class="flex items-center justify-center lg:justify-end gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+            <span class="font-mono-studio text-[10px] font-bold uppercase tracking-widest text-[#5A5965]">
+              {isEn ? "Track Record" : "Rekam Jejak"}
+            </span>
+          </div>
+          <p class="font-display text-4xl sm:text-5xl font-extrabold text-[#141418] tracking-tight">
+            {isEn ? "3+ Years" : "3+ Tahun"}
+          </p>
+          <p class="mt-1 text-xs sm:text-sm font-medium text-[#5A5965]">
+            Content Marketing, SEO &amp; Brand Activation
+          </p>
+        </div>
+
+        <!-- Award Badge -->
+        <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#EEF3FF] border border-[#2653D4]/25 max-w-[280px] w-full">
+          <span class="w-9 h-9 rounded-xl bg-[#2653D4] text-white flex items-center justify-center shrink-0">
+            <Award class="w-4 h-4" />
+          </span>
+          <div class="text-left">
+            <p class="font-mono-studio text-[9px] font-bold uppercase tracking-wider text-[#2653D4]">
+              Best Achievement 2026
+            </p>
+            <p class="text-xs font-bold text-[#141418]">
+              PT. Paragon DC Kediri
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="relative z-10 border-y border-[#141418]/12 bg-white py-3.5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-8">
+      {[...tickerItems, ...tickerItems, ...tickerItems].map((item, idx) => (
+        <span class="flex items-center gap-8 whitespace-nowrap">
+          <span
+            class:list={[
+              "text-base sm:text-lg tracking-tight",
+              idx % 2 === 0
+                ? "font-display font-extrabold text-[#141418]"
+                : "font-editorial italic text-xl sm:text-2xl text-[#2653D4]",
+            ]}
+          >
+            {item}
+          </span>
+          <span class="text-[#FF7A2F] font-bold text-lg" aria-hidden="true">
+            ✦
+          </span>
         </span>
-        <ChevronDown class="w-4 h-4 text-sky-500 animate-bounce" />
-      </a>
+      ))}
     </div>
   </div>
 </section>
+
+<script>
+  const card = document.getElementById("hero-portrait-card");
+  if (card && window.matchMedia("(pointer: fine)").matches) {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
+    });
+  }
+</script>
